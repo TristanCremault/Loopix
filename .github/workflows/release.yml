@@ -1,0 +1,73 @@
+name: Release
+
+# Pour publier une version : change "version" dans package.json, puis
+#   git tag v0.13.0
+#   git push origin v0.13.0
+# L'installeur est construit sur un serveur Windows et ajouté à la page Releases.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:   # test à blanc : construit l'installeur sans le publier
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: python/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Vérifier que le tag correspond à la version
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$V" ]; then
+            echo "::error::Le tag $GITHUB_REF_NAME ne correspond pas à la version $V de package.json"
+            exit 1
+          fi
+
+      - name: Dépendances
+        run: |
+          python -m pip install -r python/requirements.txt pyinstaller
+          npm install
+
+      - name: Backend Python
+        run: npm run build:backend
+
+      - name: Installeur
+        run: npm run build:app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'   # pas de signature de code
+
+      - name: Empreinte SHA-256
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash release\Loopix-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Loopix-Setup.exe" | Out-File -Encoding ascii release\SHA256.txt
+
+      - name: Publier sur la page Releases
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/Loopix-Setup.exe
+            release/SHA256.txt
+          generate_release_notes: true
+
+      - name: Garder l'installeur (test à blanc)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Loopix-Setup
+          path: release/Loopix-Setup.exe

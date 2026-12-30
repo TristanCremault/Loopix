@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopix – Auto Clicker, Anti-AFK et Parcours Auto pour Windows</title>
+  <meta name="description" content="Loopix est une appli Windows qui réunit un auto clicker, un anti-AFK et un enregistreur de parcours. Télécharge l'installeur depuis GitHub.">
+  <meta property="og:title" content="Loopix – Auto Clicker, Anti-AFK et Parcours Auto">
+  <meta property="og:description" content="Auto clicker, anti-AFK et rejeu de parcours pour Windows, avec des raccourcis qui marchent même en arrière-plan.">
+  <meta property="og:image" content="assets/screens/home.webp">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><span>Loopix</span></a>
+      <nav aria-label="Navigation">
+        <a href="#outils">Outils</a>
+        <a href="#installer">Installer</a>
+        <a href="#faq">Questions</a>
+        <a href="https://github.com/__REPO__" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>Auto clicker, anti-AFK et parcours auto, dans une seule appli.</h1>
+        <p class="lead">Loopix répète tes clics et tes touches, garde ta session active et rejoue un parcours que tu as enregistré. Les raccourcis fonctionnent même quand la fenêtre est réduite.</p>
+
+        <div class="dl">
+          <a id="dl-btn" class="btn" href="https://github.com/__REPO__/releases/latest/download/Loopix-Setup.exe">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Télécharger pour Windows
+          </a>
+          <p id="dl-meta" class="meta">Windows 10 et 11, 64 bits</p>
+          <p class="meta"><a href="https://github.com/__REPO__/releases">Toutes les versions</a> · <a id="sha-link" href="https://github.com/__REPO__/releases/latest/download/SHA256.txt">Empreinte SHA-256</a></p>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img class="zoomable" src="assets/screens/auto-clicker.webp" alt="La page Auto Clicker de Loopix : barre de session en haut, réglages en dessous" width="1650" height="1080">
+      </div>
+    </section>
+
+    <section id="outils" class="wrap block">
+      <h2>Trois outils</h2>
+      <div class="tools">
+        <article class="tool">
+          <img src="assets/auto-clicker.png" alt="" width="72" height="72">
+          <h3>Auto Clicker</h3>
+          <p>Répète un clic de souris ou une touche à l'intervalle que tu choisis, de 10 millisecondes à plusieurs heures. Démarre et arrête avec le raccourci de ton choix.</p>
+        </article>
+        <article class="tool">
+          <img src="assets/anti-afk.png" alt="" width="72" height="72">
+          <h3>Anti-AFK</h3>
+          <p>Envoie une touche, une combinaison ou une petite séquence à intervalle régulier pour que ta session reste active. Tu peux fixer une durée totale.</p>
+        </article>
+        <article class="tool">
+          <img src="assets/parcours.png" alt="" width="72" height="72">
+          <h3>Parcours Auto</h3>
+          <p>Enregistre un tracé (souris, clics et touches) puis rejoue-le en boucle. Un mode caméra rejoue les mouvements relatifs, utile pour certains jeux.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2>Pensé pour les jeux et les fenêtres</h2>
+      <ul class="points">
+        <li><b>Fenêtre ciblée.</b> Choisis la fenêtre qui reçoit les actions, avec une recherche et la possibilité de masquer les applis que tu ne veux jamais voir dans la liste.</li>
+        <li><b>Raccourcis globaux.</b> Démarrer et arrêter fonctionne même quand Loopix est en arrière-plan. Les touches choisies sont retenues d'un lancement à l'autre.</li>
+        <li><b>Mode « compatible jeux ».</b> Loopix imite un vrai clavier et une vraie souris, ce que beaucoup de jeux exigent.</li>
+        <li><b>Tout reste chez toi.</b> Les réglages et le tracé sont enregistrés dans <code>%APPDATA%\Loopix</code>.</li>
+      </ul>
+      <div class="shots">
+        <img class="zoomable" src="assets/screens/home.webp" alt="Accueil de Loopix avec les trois outils" width="1650" height="1080" loading="lazy">
+        <img class="zoomable" src="assets/screens/path.webp" alt="La page Parcours Auto de Loopix" width="1650" height="1080" loading="lazy">
+      </div>
+    </section>
+
+    <section id="installer" class="wrap block">
+      <h2>Installer Loopix</h2>
+      <ol class="steps">
+        <li><b>Télécharge</b> <code>Loopix-Setup.exe</code> avec le bouton ci-dessus.</li>
+        <li><b>Lance l'installeur.</b> Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i>, puis <i>Exécuter quand même</i>.</li>
+        <li><b>Ouvre Loopix,</b> choisis un outil, une fenêtre ciblée et ton raccourci. C'est prêt.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="wrap block">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Pourquoi Windows affiche un avertissement ?</summary>
+        <p>L'installeur n'est pas signé numériquement : un certificat de signature est payant, et Windows se méfie des programmes qu'il ne connaît pas encore. Tu peux vérifier que ton fichier est bien celui publié en comparant son empreinte SHA-256 avec celle du fichier <a href="https://github.com/__REPO__/releases/latest/download/SHA256.txt">SHA256.txt</a>. Dans PowerShell : <code>Get-FileHash .\Loopix-Setup.exe</code>.</p>
+      </details>
+      <details>
+        <summary>Mon antivirus le signale, c'est normal ?</summary>
+        <p>Cela peut arriver : Loopix simule le clavier et la souris et son moteur est empaqueté avec PyInstaller, deux choses que certains antivirus jugent suspectes à tort. Le code source est sur <a href="https://github.com/__REPO__">GitHub</a>, tu peux le lire ou construire l'installeur toi-même.</p>
+      </details>
+      <details>
+        <summary>Sur quels systèmes ça marche ?</summary>
+        <p>Windows 10 et 11, en 64 bits. Loopix utilise des fonctions propres à Windows : il n'existe pas pour macOS ni Linux.</p>
+      </details>
+      <details>
+        <summary>Puis-je l'utiliser dans n'importe quel jeu ?</summary>
+        <p>Cela dépend du jeu. Certains ignorent les envois automatiques, et beaucoup de jeux en ligne interdisent l'automatisation dans leurs règles. Vérifie les conditions d'utilisation du jeu avant de t'en servir.</p>
+      </details>
+      <details>
+        <summary>Comment désinstaller Loopix ?</summary>
+        <p>Dans Paramètres Windows, Applications, Applications installées, puis Loopix. Tes réglages restent dans <code>%APPDATA%\Loopix</code> : tu peux supprimer ce dossier si tu veux tout effacer.</p>
+      </details>
+      <details>
+        <summary>J'ai trouvé un bug ou j'ai une idée.</summary>
+        <p>Ouvre un ticket sur la page <a href="https://github.com/__REPO__/issues">Issues</a> du projet.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Loopix <span id="foot-version"></span></span>
+      <span><a href="https://github.com/__REPO__">Code source</a> · <a href="https://github.com/__REPO__/releases">Versions</a> · <a href="https://github.com/__REPO__/issues">Signaler un problème</a></span>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Capture agrandie"><img alt=""><p class="lb-hint">Clique ou appuie sur Échap pour fermer</p></dialog>
+
+  <script src="lightbox.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "loopix",
+  "version": "0.13.0",
+  "description": "Loopix - Auto Clicker et Anti-AFK",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:backend": "python -m PyInstaller --noconfirm --noconsole --onedir --name loopix-backend --distpath dist-backend --workpath build-py --paths python --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 python/server.py",
+    "build:app": "electron-builder --win --publish never",
+    "dist": "npm run build:backend && npm run build:app"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "Loopix",
+  "build": {
+    "appId": "com.loopix.app",
+    "productName": "Loopix",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist-backend/loopix-backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Loopix",
+      "artifactName": "Loopix-Setup.exe"
+    }
+  }
+}

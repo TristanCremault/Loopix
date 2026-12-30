@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="../../assets/icon.png" alt="" width="38" height="38">
+        <span class="brand-name">Loopix</span>
+      </div>
+      <nav class="nav" aria-label="Navigation">
+        <button class="nav-item" type="button" data-module="home" data-nav="home"><svg class="nav-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span class="nav-label">Accueil</span></button>
+        <span class="nav-group">Outils</span>
+        <button class="nav-item" type="button" data-module="auto-clicker" data-nav="auto-clicker"><img class="nav-ico" src="../../assets/auto-clicker.png" alt="" width="28" height="28"><span class="nav-label">Auto Clicker</span><i class="nav-dot" data-nav-status="auto-clicker"></i></button>
+        <button class="nav-item" type="button" data-module="anti-afk" data-nav="anti-afk"><img class="nav-ico" src="../../assets/anti-afk.png" alt="" width="28" height="28"><span class="nav-label">Anti-AFK</span><i class="nav-dot" data-nav-status="anti-afk"></i></button>
+        <button class="nav-item" type="button" data-module="path" data-nav="path"><img class="nav-ico" src="../../assets/parcours.png" alt="" width="28" height="28"><span class="nav-label">Parcours Auto</span><i class="nav-dot" data-nav-status="path"></i></button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="version-chip">v<span id="version">0.13.0</span></span>
+        <span class="foot-note">Réglages enregistrés automatiquement</span>
+      </div>
+    </aside>
+    <div class="content">
+      <main>
+    <!-- Accueil -->
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Bon retour sur <span class="grad-text">Loopix</span></h1>
+        <p class="lead">Choisis un outil pour commencer. Les raccourcis restent actifs même quand Loopix est réduit.</p>
+      </div>
+
+      <div class="cards">
+        <button class="card" type="button" data-module="auto-clicker">
+          <img src="../../assets/auto-clicker.png" alt="" width="96" height="96">
+          <span class="card-title">Auto Clicker</span>
+          <span class="card-text">Clique automatiquement avec la touche ou le bouton de souris de ton choix.</span>
+          <span class="card-foot"><span class="status" data-status="auto-clicker"><i class="dot"></i>Inactif</span><kbd data-hotkey="auto-clicker">F6</kbd></span>
+        </button>
+
+        <button class="card" type="button" data-module="anti-afk">
+          <img src="../../assets/anti-afk.png" alt="" width="96" height="96">
+          <span class="card-title">Anti-AFK</span>
+          <span class="card-text">Garde ta session active en répétant une action à intervalle régulier.</span>
+          <span class="card-foot"><span class="status" data-status="anti-afk"><i class="dot"></i>Inactif</span><kbd data-hotkey="anti-afk">F7</kbd></span>
+        </button>
+
+        <button class="card" type="button" data-module="path">
+          <img src="../../assets/parcours.png" alt="" width="96" height="96">
+          <span class="card-title">Parcours Auto</span>
+          <span class="card-text">Dessine un tracé avec la souris, Loopix le refait tout seul.</span>
+          <span class="card-foot"><span class="status" data-status="path"><i class="dot"></i>Inactif</span><kbd data-hotkey="path">F8</kbd></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pages des modules (à construire) -->
+    <section id="view-auto-clicker" class="view" hidden aria-labelledby="ac-title">
+      <header class="page-head">
+        <img src="../../assets/auto-clicker.png" alt="" width="64" height="64">
+        <div><h1 id="ac-title">Auto Clicker</h1>
+        <p class="lead">Choisis ce qui est répété et à quelle vitesse, puis lance.</p></div>
+      </header>
+
+      <div class="module-grid">
+        <div class="settings">
+<section class="group"><h2 class="group-title">Action</h2>
+<div class="group-body"><div class="field row">
+            <label for="ac-action">Action répétée</label>
+            <select id="ac-action">
+              <option value="mouse:left">Clic gauche</option>
+              <option value="mouse:right">Clic droit</option>
+              <option value="mouse:middle">Clic molette</option>
+              <option value="key">Touche ou combinaison du clavier</option>
+            </select>
+          </div>
+
+          <div class="field row" id="ac-key-field" hidden>
+            <label for="ac-key">Touche à répéter</label>
+            <button type="button" class="capture" id="ac-key">Choisir la touche</button>
+          </div>
+
+          <div class="field row" id="ac-keymode-field">
+            <label for="ac-keymode">Type d'envoi</label>
+            <select id="ac-keymode">
+              <option value="game" selected>Compatible jeux (recommandé)</option>
+              <option value="standard">Standard</option>
+            </select>
+            <p class="hint">« Compatible jeux » imite un vrai clavier et une vraie souris : nécessaire pour Roblox et la plupart des jeux. « Standard » suffit pour les applications classiques.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Rythme</h2>
+<div class="group-body"><div class="field row">
+            <label for="ac-interval">Intervalle entre deux actions</label>
+            <div class="inline">
+              <input id="ac-interval" type="number" min="1" step="any" value="100" inputmode="decimal">
+              <select id="ac-unit" aria-label="Unité de l'intervalle">
+                <option value="1">millisecondes</option>
+                <option value="1000">secondes</option>
+                <option value="3600000">heures</option>
+              </select>
+            </div>
+            <p class="hint">Minimum : 10 ms.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Cible</h2>
+<div class="group-body"><div class="field" id="ac-window-field">
+            <label for="ac-window">Fenêtre ciblée</label>
+            <div class="inline">
+              <select id="ac-window">
+                <option value="">Toutes les fenêtres</option>
+              </select>
+              <button type="button" class="ghost" id="ac-refresh">Actualiser</button>
+              <button type="button" class="ghost" id="ac-show" hidden>Afficher</button>
+            </div>
+            <p class="hint" id="ac-show-result" hidden></p>
+            <p class="hint">Laisse « Toutes les fenêtres » pour agir sur la fenêtre qui est devant.</p>
+          </div>
+
+          <div class="field" id="ac-mode-field" hidden>
+            <label for="ac-mode">Mode d'envoi</label>
+            <select id="ac-mode">
+              <option value="foreground">Quand la fenêtre est au premier plan</option>
+              <option value="background">Directement dans la fenêtre, même cachée (expérimental)</option>
+              <option value="flash">Brièvement devant, puis retour (marche dans Roblox)</option>
+            </select>
+            <p class="hint" id="ac-mode-hint"></p>
+            <div class="inline" id="ac-test-row" hidden>
+              <button type="button" class="ghost" id="ac-test">Tester l'envoi</button>
+            </div>
+            <p class="hint" id="ac-test-result" hidden></p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Raccourci</h2>
+<div class="group-body"><div class="field row">
+            <label for="ac-hotkey">Touche Démarrer / Arrêter</label>
+            <button type="button" class="capture" id="ac-hotkey">F6</button>
+            <p class="hint">Fonctionne même quand Loopix est en arrière-plan.</p>
+          </div>
+        </div></section>
+</div>
+
+        <div class="panel session">
+          <span class="status big" id="ac-status"><i class="dot"></i>Inactif</span>
+          <div class="timer-block">
+            <span class="timer" id="ac-timer">00:00:00</span>
+            <span class="hint">Durée de la session</span>
+          </div>
+          <span class="hint" id="ac-count">0 action</span>
+          <span class="hint" id="ac-target" hidden></span>
+          <span class="session-key">Raccourci <kbd data-hotkey="auto-clicker">F6</kbd></span>
+          <button class="primary" type="button" id="ac-toggle">Démarrer</button>
+          <p class="error" id="ac-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-anti-afk" class="view" hidden aria-labelledby="afk-title">
+      <header class="page-head">
+        <img src="../../assets/anti-afk.png" alt="" width="64" height="64">
+        <div><h1 id="afk-title">Anti-AFK</h1>
+        <p class="lead">Garde ta session active : une action est répétée jusqu'à la fin de la durée choisie.</p></div>
+      </header>
+
+      <div class="module-grid">
+        <div class="settings">
+<section class="group"><h2 class="group-title">Action</h2>
+<div class="group-body"><div class="field row">
+            <label for="afk-action">Action répétée</label>
+            <select id="afk-action">
+              <option value="mouse:left">Clic gauche</option>
+              <option value="mouse:right">Clic droit</option>
+              <option value="mouse:middle">Clic molette</option>
+              <option value="key" selected>Touche ou combinaison du clavier</option>
+              <option value="sequence">Séquence de touches (à la suite)</option>
+            </select>
+          </div>
+
+          <div class="field row" id="afk-key-field">
+            <label for="afk-key">Touche à répéter</label>
+            <button type="button" class="capture" id="afk-key">Choisir la touche</button>
+          </div>
+
+          <div class="field" id="afk-seq-field" hidden>
+            <label id="afk-seq-label">Séquence de touches</label>
+            <ol class="seq" id="afk-seq-list" aria-labelledby="afk-seq-label"></ol>
+            <button type="button" class="ghost" id="afk-seq-add">+ Ajouter une touche</button>
+            <p class="hint">Les touches sont envoyées une par une, dans l'ordre, avec la pause choisie après chacune. Loopix attend ensuite l'intervalle ci-dessous avant de recommencer.</p>
+          </div>
+
+          <div class="field row" id="afk-keymode-field">
+            <label for="afk-keymode">Type d'envoi</label>
+            <select id="afk-keymode">
+              <option value="game" selected>Compatible jeux (recommandé)</option>
+              <option value="standard">Standard</option>
+            </select>
+            <p class="hint">« Compatible jeux » imite un vrai clavier et une vraie souris : nécessaire pour Roblox et la plupart des jeux. « Standard » suffit pour les applications classiques.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Rythme</h2>
+<div class="group-body"><div class="field row">
+            <label for="afk-interval">Intervalle entre deux actions</label>
+            <div class="inline">
+              <input id="afk-interval" type="number" min="1" step="any" value="30" inputmode="decimal">
+              <select id="afk-unit" aria-label="Unité de l'intervalle">
+                <option value="1">millisecondes</option>
+                <option value="1000" selected>secondes</option>
+                <option value="3600000">heures</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field row">
+            <label for="afk-duration">Durée totale</label>
+            <div class="inline">
+              <input id="afk-duration" type="number" min="1" step="any" value="1" inputmode="decimal">
+              <select id="afk-duration-unit" aria-label="Unité de la durée totale">
+                <option value="60">minutes</option>
+                <option value="3600" selected>heures</option>
+              </select>
+            </div>
+            <p class="hint">Minimum : 1 minute. Loopix s'arrête tout seul à la fin.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Cible</h2>
+<div class="group-body"><div class="field" id="afk-window-field">
+            <label for="afk-window">Fenêtre ciblée</label>
+            <div class="inline">
+              <select id="afk-window">
+                <option value="">Toutes les fenêtres</option>
+              </select>
+              <button type="button" class="ghost" id="afk-refresh">Actualiser</button>
+              <button type="button" class="ghost" id="afk-show" hidden>Afficher</button>
+            </div>
+            <p class="hint" id="afk-show-result" hidden></p>
+            <p class="hint">Laisse « Toutes les fenêtres » pour agir sur la fenêtre qui est devant.</p>
+          </div>
+
+          <div class="field" id="afk-mode-field" hidden>
+            <label for="afk-mode">Mode d'envoi</label>
+            <select id="afk-mode">
+              <option value="foreground">Quand la fenêtre est au premier plan</option>
+              <option value="background">Directement dans la fenêtre, même cachée (expérimental)</option>
+              <option value="flash">Brièvement devant, puis retour (marche dans Roblox)</option>
+            </select>
+            <p class="hint" id="afk-mode-hint"></p>
+            <div class="inline" id="afk-test-row" hidden>
+              <button type="button" class="ghost" id="afk-test">Tester l'envoi</button>
+            </div>
+            <p class="hint" id="afk-test-result" hidden></p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Raccourci</h2>
+<div class="group-body"><div class="field row">
+            <label for="afk-hotkey">Touche Démarrer / Arrêter</label>
+            <button type="button" class="capture" id="afk-hotkey">F7</button>
+            <p class="hint">Fonctionne même quand Loopix est en arrière-plan.</p>
+          </div>
+        </div></section>
+</div>
+
+        <div class="panel session">
+          <span class="status big" id="afk-status"><i class="dot"></i>Inactif</span>
+          <div class="timer-block">
+            <span class="timer" id="afk-timer">00:00:00</span>
+            <span class="hint">Durée de la session</span>
+          </div>
+          <span class="hint">Temps restant : <b id="afk-remaining">01:00:00</b></span>
+          <span class="hint" id="afk-count">0 action</span>
+          <span class="hint" id="afk-target" hidden></span>
+          <span class="session-key">Raccourci <kbd data-hotkey="anti-afk">F7</kbd></span>
+          <button class="primary" type="button" id="afk-toggle">Démarrer</button>
+          <p class="error" id="afk-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-path" class="view" hidden aria-labelledby="path-title">
+      <header class="page-head">
+        <img src="../../assets/parcours.png" alt="" width="64" height="64">
+        <div><h1 id="path-title">Parcours Auto</h1>
+        <p class="lead">Dessine un tracé avec ta souris : Loopix le refait tout seul, aussi souvent que tu veux.</p></div>
+      </header>
+
+      <div class="module-grid">
+        <div class="settings">
+<section class="group"><h2 class="group-title">Tracé</h2>
+<div class="group-body"><div class="field">
+            <label id="path-trace-label" class="sr-only">Tracé</label>
+            <div class="preview-box">
+              <canvas id="path-canvas" width="560" height="200" role="img" aria-labelledby="path-trace-label path-summary"></canvas>
+              <p class="preview-empty" id="path-empty">Aucun tracé</p>
+            </div>
+            <p class="hint" id="path-summary">Aucun tracé pour l'instant.</p>
+            <div class="inline">
+              <button type="button" class="ghost accent" id="path-record">Enregistrer un tracé</button>
+              <button type="button" class="ghost" id="path-clear" disabled>Effacer</button>
+            </div>
+            <p class="hint" id="path-record-hint" role="status" hidden></p>
+            <p class="hint">Si tu choisis une fenêtre plus bas, Loopix l'amène devant pour que tu dessines dessus. Pendant l'enregistrement, Loopix se réduit, puis revient quand tu as fini.</p>
+            <label class="check"><input type="checkbox" id="path-clicks" checked> Enregistrer aussi les clics</label>
+            <label class="check"><input type="checkbox" id="path-keys" checked> Enregistrer aussi les touches du clavier</label>
+            <p class="hint">Par exemple Z pour avancer, et les flèches ← → pour tourner la caméra dans Roblox : ces touches fonctionnent même quand la souris ne peut pas piloter la caméra. Les touches de Loopix (Démarrer / Arrêter, fin d'enregistrement) ne sont jamais enregistrées.</p>
+            <div id="path-camera-field">
+              <label class="check"><input type="checkbox" id="path-camera"> Mode caméra (pour les jeux)</label>
+              <p class="hint">À cocher pour faire tourner la caméra d'un jeu comme Roblox : Loopix enregistre de combien la souris bouge (et non sa position à l'écran), comme le jeu la lit. Maintiens le clic droit pendant que tu tournes la caméra, et garde « Enregistrer aussi les clics » coché.</p>
+              <label for="path-cam-method">Méthode pour envoyer la caméra</label>
+              <select id="path-cam-method">
+                <option value="relative" selected>Standard (mouvement relatif)</option>
+                <option value="smooth">Progressive (petits pas, avec délai)</option>
+                <option value="absolute">Absolue (positions d'écran)</option>
+              </select>
+              <div class="inline"><button type="button" class="ghost" id="path-cam-test">Tester la caméra</button></div>
+              <p class="hint" id="path-cam-test-hint">Mets Roblox devant (ou choisis-le dans « Fenêtre ciblée ») puis clique : Loopix tourne la caméra de 3 façons, l'une après l'autre (1 : vers la droite, 2 : vers la gauche, 3 : vers le haut). Choisis ensuite la méthode qui a fait tourner la caméra. Si aucune ne marche, Roblox ignore la souris simulée : enregistre plutôt les flèches du clavier.</p>
+            </div>
+          </div>
+
+          <div class="field row">
+            <label for="path-record-hotkey">Touche pour terminer l'enregistrement</label>
+            <button type="button" class="capture" id="path-record-hotkey">F9</button>
+            <p class="hint">Fonctionne même quand Loopix est en arrière-plan.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Lecture</h2>
+<div class="group-body"><div class="field">
+            <label class="check"><input type="checkbox" id="path-hold-on"> Maintenir une touche pendant le parcours</label>
+            <button type="button" class="capture" id="path-hold-key" aria-label="Touche à maintenir enfoncée" hidden>Z</button>
+            <p class="hint">Par exemple Z pour faire avancer le personnage pendant que la souris tourne la caméra. La touche reste enfoncée pendant tout le passage, puis se relâche (et aussi dès que tu arrêtes).</p>
+          </div>
+
+          <div class="field row" id="path-keymode-field">
+            <label for="path-keymode">Type d'envoi</label>
+            <select id="path-keymode">
+              <option value="game" selected>Compatible jeux (recommandé)</option>
+              <option value="standard">Standard</option>
+            </select>
+            <p class="hint">« Compatible jeux » imite un vrai clavier : nécessaire pour Roblox et la plupart des jeux.</p>
+          </div>
+
+          <div class="field row">
+            <label for="path-speed">Vitesse de lecture</label>
+            <select id="path-speed">
+              <option value="0.5">Lente (0,5×)</option>
+              <option value="1" selected>Normale (1×)</option>
+              <option value="1.5">Rapide (1,5×)</option>
+              <option value="2">Très rapide (2×)</option>
+              <option value="4">Maximum (4×)</option>
+            </select>
+          </div>
+
+          <div class="field row">
+            <label for="path-passes">Nombre de passages</label>
+            <p class="hint">Mets 0 pour rejouer en boucle jusqu'à l'arrêt.</p>
+            <div class="inline">
+              <input id="path-passes" type="number" min="0" step="1" value="1" inputmode="numeric">
+              <span class="seq-unit">passage(s)</span>
+            </div>
+          </div>
+
+          <div class="field row">
+            <label for="path-pause">Pause entre deux passages</label>
+            <div class="inline">
+              <input id="path-pause" type="number" min="0" step="any" value="1" inputmode="decimal">
+              <span class="seq-unit">secondes</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="check"><input type="checkbox" id="path-stop-move" checked> Arrêter si je bouge la souris pendant la lecture</label>
+            <p class="hint" id="path-stop-move-note" hidden>Désactivé pour un tracé enregistré en mode caméra : utilise la touche Démarrer / Arrêter pour arrêter.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Cible</h2>
+<div class="group-body"><div class="field" id="path-window-field">
+            <label for="path-window">Fenêtre ciblée</label>
+            <div class="inline">
+              <select id="path-window">
+                <option value="">Toutes les fenêtres</option>
+              </select>
+              <button type="button" class="ghost" id="path-refresh">Actualiser</button>
+              <button type="button" class="ghost" id="path-show" hidden>Afficher</button>
+            </div>
+            <p class="hint" id="path-show-result" hidden></p>
+            <p class="hint">Si tu en choisis une, la souris ne bouge que quand cette fenêtre est au premier plan.</p>
+          </div>
+
+          </div></section>
+<section class="group"><h2 class="group-title">Raccourci</h2>
+<div class="group-body"><div class="field row">
+            <label for="path-hotkey">Touche Démarrer / Arrêter</label>
+            <button type="button" class="capture" id="path-hotkey">F8</button>
+            <p class="hint">Fonctionne même quand Loopix est en arrière-plan.</p>
+          </div>
+        </div></section>
+</div>
+
+        <div class="panel session">
+          <span class="status big" id="path-status"><i class="dot"></i>Inactif</span>
+          <div class="timer-block">
+            <span class="timer" id="path-timer">00:00:00</span>
+            <span class="hint">Durée de la session</span>
+          </div>
+          <span class="hint" id="path-count">0 passage</span>
+          <span class="hint" id="path-note" hidden></span>
+          <span class="session-key">Raccourci <kbd data-hotkey="path">F8</kbd></span>
+          <button class="primary" type="button" id="path-toggle" disabled>Démarrer</button>
+          <p class="error" id="path-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
